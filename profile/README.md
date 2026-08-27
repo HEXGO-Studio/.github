@@ -1,6 +1,6 @@
 # HEXGO – Project Documentation
 
-This repository organises the development of **HEXGO**, a multiplayer geolocation-based territory capture game. HEXGO allows players to conquer hexagons on a real map, compete in global and team leaderboards, participate in races, and interact socially through an activity feed and notifications. Below are the main components of the project and installation instructions for the **two** repositories in the `HEXGO-Studio` organisation (which are private and not publicly accessible): the _backend_ and the _frontend_.
+This repository organises the development of **HEXGO**, a multiplayer geolocation-based territory capture fitnes app. HEXGO allows players to conquer hexagons on a real map, compete in global and team leaderboards, participate in races, and interact socially through an activity feed and notifications. Below are the main components of the project and installation instructions for the **two** repositories in the `HEXGO-Studio` organisation (which are private and not publicly accessible): the _backend_ and the _frontend_.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ This repository organises the development of **HEXGO**, a multiplayer geolocatio
 
 ## General Description
 
-HEXGO is a real-world _capture-the-flag_ style game. The game map is divided into hexagons from the **H3** library; each player or team can capture these hexagons by physically travelling to their location. The system rewards activity with points, badges, and positions in a global, friends, and team _ranking_. In addition to the territory mechanics, HEXGO includes:
+HEXGO is a real-world _capture-the-flag_ style Fitness app. The fitness app map is divided into hexagons from the **H3** library; each user or team can capture these hexagons by physically travelling to their location. The system rewards activity with points, badges, and positions in a global, friends, and team _ranking_. In addition to the territory mechanics, HEXGO includes:
 
 * **Real-time races** – competitions where the distance travelled is recorded while the user keeps the app in the foreground or background.
 * **Social feed** – an activity wall displaying captures, achievements, and races from friends, the team, and the global community, with comments and notifications.
@@ -35,7 +35,7 @@ The `HEXGO-Studio` GitHub profile contains two private repositories. These repos
 
 | Repository | Brief Description | Main Language |
 |------------|------------------|---------------|
-| `HEXGO_backend` (private repository) | REST API that manages game logic, authentication, database storage, H3 zone calculation, and notification generation | **Python** (FastAPI) |
+| `HEXGO_backend` (private repository) | REST API that manages app logic, authentication, database storage, H3 zone calculation, and notification generation | **Python** (FastAPI) |
 | `HEXGO_frontend` (private repository) | Cross-platform mobile application (Android/iOS/web) that consumes the API, displays the hexagonal map, rankings, social feed, notifications, races, and user options | **Dart** (Flutter) |
 
 The following sections detail both parts separately.
@@ -127,9 +127,9 @@ The frontend is a **Flutter** application that consumes the backend API and offe
 
 * **Map with H3 hexagons** – `flutter_map` and `mapbox` are used to render the map. A timer updates zones and user statistics every few seconds by calling the `/zonas/mapa` and `/ranking/mi-estado` endpoints. Users can apply filters (all zones, team zones, my territories, friends, advanced filters) and tap individual hexagons to view details. Centroids and labels are calculated using geometric algorithms.
 
-* **Ranking** – displays player, team, friends, and historical leaderboards. Users can filter by scope (global or city), period (this week, month, season), and search by name. When certain leaderboards are locked, users are informed via an explanatory dialogue.
+* **Ranking** – displays users, team, friends, and historical leaderboards. Users can filter by scope (global or city), period (this week, month, season), and search by name. When certain leaderboards are locked, users are informed via an explanatory dialogue.
 
-* **My territories** – lists the hexagons belonging to the player, showing their integrity and last capture date. Territories at risk of being lost are highlighted, and users can jump to the map from a specific territory.
+* **My territories** – lists the hexagons belonging to the user, showing their integrity and last capture date. Territories at risk of being lost are highlighted, and users can jump to the map from a specific territory.
 
 * **Social feed** – a periodically updated wall displaying captures, achievements, and races from global users, friends, or the team. Users can filter by activity type and view their current statistics (points and ranking position).
 
