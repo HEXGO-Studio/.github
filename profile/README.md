@@ -1,6 +1,6 @@
 # HEXGO – Project Documentation
 
-This repository organises the development of **HEXGO**, a multiplayer geolocation-based territory capture fitnes app. HEXGO allows players to conquer hexagons on a real map, compete in global and team leaderboards, participate in races, and interact socially through an activity feed and notifications. Below are the main components of the project and installation instructions for the **two** repositories in the `HEXGO-Studio` organisation (which are private and not publicly accessible): the _backend_ and the _frontend_.
+This repository organises the development of **HEXGO**, a multiplayer geolocation-based territory capture fitnes app. HEXGO allows users to conquer hexagons on a real map, compete in global and team leaderboards, participate in races, and interact socially through an activity feed and notifications. Below are the main components of the project and installation instructions for the **two** repositories in the `HEXGO-Studio` organisation (which are private and not publicly accessible): the _backend_ and the _frontend_.
 
 ## Table of Contents
 
@@ -52,7 +52,7 @@ The backend is built with **FastAPI** and organises its code into thematic modul
 | **`usuario.py`** | Profile management: fetching user information, updating preferences (language, privacy, units), uploading profile photo, retrieving own territories and notification counters. |
 | **`mapas.py`** | Hexagon logic: storing zones with H3 identifiers, polygon calculation using `shapely` and `h3`, endpoints for creating zones and retrieving the full map filtered by ownership (mine, team's, friends', enemies'). Also provides each hexagon's colour based on user or team membership. |
 | **`capturas.py`** | Recording hexagon captures. Upon capture, the server updates hexagon ownership, awards points, and updates capture streaks. |
-| **`ranking.py`** | Endpoints for fetching global, friends, and team leaderboards by period (day, week, month, season) and location. Also returns the player's current status (position and points). |
+| **`ranking.py`** | Endpoints for fetching global, friends, and team leaderboards by period (day, week, month, season) and location. Also returns the user's current status (position and points). |
 | **`social.py`** | Social feed management: activity publishing, comments, friendship notifications, etc. Filters exist for global, friends, and team feeds. |
 | **`carreras.py`** | Race creation and management, distance calculation, and race rankings. |
 | **`equipo.py`** | Team management: creation, invitations, accepting/expelling members, and leadership roles. |
@@ -195,8 +195,8 @@ HEXGO's design clearly separates business logic in the backend from the user int
 
 1. **Authentication**: the user registers and logs in through the frontend. The backend generates a JWT token that is stored in the device's `SharedPreferences`. This token is sent in the `Authorization` header in all subsequent requests.
 2. **Map and zones**: the frontend obtains the GPS location via `geolocator`, queries `/zonas/mapa` to receive a list of hexagons and their owner, and draws them on the map with `flutter_map`. Users can capture zones by sending POST requests to the captures endpoint, which updates the database and generates events in the feed.
-3. **Ranking and statistics**: the application queries `/ranking/mi-estado` and other ranking endpoints to display the player's points and position. Period and scope filters are converted into query parameters before sending the request.
-4. **Social feed and notifications**: the feed is periodically updated with requests to the `/social/feed` endpoint based on the active filters. Push notifications are received via Firebase; local ones are scheduled in the backend when a player is inactive.
+3. **Ranking and statistics**: the application queries `/ranking/mi-estado` and other ranking endpoints to display the user's points and position. Period and scope filters are converted into query parameters before sending the request.
+4. **Social feed and notifications**: the feed is periodically updated with requests to the `/social/feed` endpoint based on the active filters. Push notifications are received via Firebase; local ones are scheduled in the backend when a user is inactive.
 5. **Background services**: during a race, a persistent service records the location and calculates distances with a noise filter. Events are communicated to the interface through streams and saved to the database.
 
 ## Contributing and License
