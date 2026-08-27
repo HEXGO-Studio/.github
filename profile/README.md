@@ -44,7 +44,7 @@ The following sections detail both parts separately.
 
 ### Backend Features
 
-The backend is built with **FastAPI** and organises its code into thematic modules under `src/routers`. Each module exposes JWT-authenticated REST endpoints for different aspects of the game:
+The backend is built with **FastAPI** and organises its code into thematic modules under `src/routers`. Each module exposes JWT-authenticated REST endpoints for different aspects of the app:
 
 | Module | Main Functionality |
 |--------|--------------------|
